@@ -1,0 +1,308 @@
+
+/* FONT IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+/* VARIABLES */
+$color-primario: #a83232;
+$color-secundario: #6b1e1e;
+$fondo-header: #f3c7c2;
+$fondo-body: #fffaf7;
+$fondo-form: #ffecec;
+$texto-principal: #333;
+
+/* MIXINS*/
+// Mixin para animaciones
+@mixin animacion($nombre, $duracion, $timing: ease, $iteracion: 1) {
+  animation-name: $nombre;
+  animation-duration: $duracion;
+  animation-timing-function: $timing;
+  animation-iteration-count: $iteracion;
+}
+
+/* ANIMACIONES */
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(20px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes scale-up {
+  0% { transform: scale(0.9);}
+  100% { transform: scale(1);}
+}
+
+/* RESET GENERAL */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: $fondo-body;
+  color: $texto-principal;
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/*HEADER */
+header {
+  background-color: $fondo-header;
+  padding: 15px 20px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  @include animacion(fade-in, 0.8s);
+}
+
+.header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  height: 80px;
+  width: auto;
+}
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: $color-secundario;
+  font-weight: 600;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: $color-primario;
+}
+
+/* MAIN */
+main {
+  padding: 180px 20px 40px;
+  grid-area: main;
+  display: grid;
+  gap: 30px;
+  justify-items: center;
+  text-align: center;
+}
+
+/* PORTADA */
+.portada {
+  width: 100%;                  // ocupar todo el ancho
+  min-height: 300px;            // reducir altura
+  max-height: 400px;            // limitar altura máxima
+  background-image: url('../img/portada2.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;           // menos padding
+  box-sizing: border-box;
+  @include animacion(fade-in, 1s);
+}
+
+.contenido-portada {
+  background-color: rgba(255,255,255,0.6); // más transparente
+  padding: 15px 25px;                       // menos padding
+  border-radius: 10px;
+  max-width: 100px;                         // limitar ancho del recuadro
+  text-align: center;
+}
+
+.contenido-portada h1 { 
+  font-size: 1.8em; 
+  margin-bottom: 10px; 
+}
+
+.contenido-portada h3 { 
+  font-size: 1.2em; 
+  margin-bottom: 15px; 
+}
+
+.contenido-portada p { 
+  font-size: 1.1em; 
+  margin-bottom: 20px; 
+}
+
+
+/* FOOTER */
+footer {
+  background-color: $fondo-header;
+  text-align: center;
+  padding: 15px 20px;
+  grid-area: footer;
+  font-size: 0.9em;
+  @include animacion(fade-in, 1s);
+}
+
+/* TITULOS */
+h2 {
+  color: $color-primario;
+  font-size: 1.8em;
+  margin-bottom: 10px;
+}
+
+/* =======================================
+   GALERIA DE PRODUCTOS
+   ======================================= */
+.galeria, .galeria-tortas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.galeria article, .galeria-tortas article {
+  background-color: #fff0f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  @include animacion(fade-in, 0.5s);
+  transition: transform 0.3s ease;
+}
+
+.galeria article:hover, .galeria-tortas article:hover {
+  transform: scale(1.05);
+}
+
+.galeria article img, .galeria-tortas article img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.galeria h3, .galeria-tortas h3 {
+  color: $color-primario;
+  margin-top: 8px;
+  font-size: 1em;
+}
+
+.galeria p, .galeria-tortas p { font-size: 0.9em; color: #555; }
+
+/* =======================================
+   FORMULARIO DE PEDIDOS
+   ======================================= */
+.main-formulario {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+}
+
+.formulario-pedido {
+  display: grid;
+  gap: 15px;
+  background-color: $fondo-form;
+  padding: 25px 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 700px;
+  box-sizing: border-box;
+  @include animacion(fade-in, 1s);
+}
+
+.formulario-pedido h2 {
+  color: $color-primario;
+  text-align: center;
+}
+
+.formulario-pedido form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.formulario-pedido form input,
+.formulario-pedido form textarea,
+.formulario-pedido form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1em;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.formulario-pedido form input:focus,
+.formulario-pedido form textarea:focus,
+.formulario-pedido form select:focus {
+  border-color: $color-primario;
+}
+
+.formulario-pedido form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: $color-primario;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.formulario-pedido form button:hover {
+  background-color: $color-secundario;
+  transform: scale(1.02);
+}
+
+/* =======================================
+   FILAS DE TORTAS Y COOKIES
+   ======================================= */
+.torta-size-row, .cookie-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: $fondo-form;
+}
+
+.torta-size-row span, .cookie-row span { flex: 1 1 200px; }
+.torta-size-row input[type="number"], .cookie-row input[type="number"] { width: 60px; }
+.torta-size-row select { flex: 1 1 120px; }
+
+/* =======================================
+   RESPONSIVE
+   ======================================= */
+@media (min-width: 768px) {
+  .header-container { flex-direction: row; justify-content: space-between; }
+  nav ul { flex-direction: row; gap: 20px; width: auto; }
+  .galeria, .galeria-tortas { grid-template-columns: repeat(2,1fr); }
+  .portada { height: 400px; }
+}
+
+@media (min-width: 1024px) {
+  .galeria, .galeria-tortas { grid-template-columns: repeat(3,1fr); }
+}

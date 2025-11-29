@@ -1,0 +1,268 @@
+<!--
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Detalle - Pedidos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>-->
+
+    <!-- Header -->
+    <!--<header>
+        <div class="header-container">
+            <img src="../img/LOGO.png" alt="Dulce Detalle" class="logo">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tortas.html">Tortas</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="pedidos.html" class="active">Pedidos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>-->
+
+    <!-- Formulario -->
+    <!--<main class="main-formulario">
+        <section class="formulario-pedido">
+            <h2>Formulario de pedidos</h2>
+            <form>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                
+                <label for="apellido">Apellido:</label>
+                <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required>
+                
+                <label for="telefono">Número de teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Tu correo" required>
+                
+                <label for="pedido">Detalle del pedido:</label>
+                <textarea id="pedido" name="pedido" rows="6" placeholder="Escribí los productos que querés, el tamaño deseado y fecha de entrega. Recordar que los postres se deben pedir 72hs antes." required></textarea>
+                
+                <button type="submit">Enviar pedido</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Dulce Detalle - Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos | Dulce Detalle</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style-sass.css">
+
+<style>
+/* Ajuste main */
+main { 
+    padding: 140px 20px 60px 20px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+}
+
+/* Formulario */
+.formulario-pedido {
+    max-width: 700px;
+    width: 100%;
+    padding: 25px 20px;
+    background-color: var(--fondo-form);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Filas tortas y cookies con Bootstrap */
+.torta-size-row, .cookie-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: var(--fondo-form);
+    color: var(--texto-principal);
+}
+
+.torta-size-row span, .cookie-row span { flex: 1 1 200px; }
+.torta-size-row input[type="number"], .cookie-row input[type="number"] { width: 60px; padding:5px; border-radius:5px; border:1px solid #ccc; }
+.torta-size-row select { flex: 1 1 120px; padding:5px; border-radius:5px; border:1px solid #ccc; }
+
+.btn-submit { margin-top:20px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER idéntico al de tortas -->
+<header>
+    <div class="header-container">
+        <a href="index.html"><img src="../img/LOGO.png" alt="Dulce Detalle" class="logo"></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="tortas.html">Tortas</a></li>
+                <li><a href="cookies.html">Cookies</a></li>
+                <li><a href="pedidos.html" class="active">Pedidos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="formulario-pedido">
+<h2>Formulario de pedidos</h2>
+<form id="formPedido">
+
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre y Apellido:</label>
+        <input type="text" class="form-control" id="nombre" name="nombre" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="telefono" class="form-label">Teléfono:</label>
+        <input type="tel" class="form-control" id="telefono" name="telefono" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+    </div>
+
+    <!-- Tortas -->
+    <h3>Elegí tus tortas</h3>
+    <div class="torta-select d-flex flex-wrap gap-2 mb-3" id="torta-select"></div>
+
+    <div id="torta-size-section" class="torta-size" style="display:none;">
+        <h3>Seleccioná tamaño y cantidad para cada torta elegida</h3>
+        <div id="torta-size-container"></div>
+    </div>
+
+    <!-- Cookies -->
+    <h3>Cookies</h3>
+    <div id="cookies-container"></div>
+
+    <div class="mb-3">
+        <label for="fecha_entrega" class="form-label">Fecha de entrega:</label>
+        <input type="date" class="form-control" id="fecha_entrega" name="fecha_entrega" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="pedido" class="form-label">Detalle del pedido:</label>
+        <textarea class="form-control" id="pedido" name="pedido" rows="4" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 btn-submit">Enviar pedido</button>
+</form>
+</section>
+</main>
+
+<footer>
+<p>© 2025 Dulce Detalle - Todos los derechos reservados</p>
+</footer>
+
+<script>
+// Datos
+const tortas = [
+    "Chocotorta",
+    "Cheesecake de frutos rojos",
+    "Lemon Pie",
+    "Red Velvet",
+    "Torta Oreo",
+    "Torta Matilda",
+    "Brownie c/ crema DDL y frutos rojos",
+    "Key Lime Pie",
+    "Rogel"
+];
+const cookies = [
+    "Cookie de vainilla con chips de chocolate",
+    "Cookie Red Velvet",
+    "Cookie doble chocolate",
+    "Cookie Brownie",
+    "Cookie de pistacho"
+];
+const tamañosTortas = ["16cm","20cm","22cm","24cm"];
+
+const tortaSelectDiv = document.getElementById("torta-select");
+const tortaSizeSection = document.getElementById("torta-size-section");
+const tortaSizeContainer = document.getElementById("torta-size-container");
+const cookiesContainer = document.getElementById("cookies-container");
+
+let tortaCount = 0;
+
+// Botones tortas
+tortas.forEach(nombre => {
+    const btn = document.createElement("button");
+    btn.type="button";
+    btn.className="btn btn-outline-primary mb-1";
+    btn.textContent=nombre;
+    btn.addEventListener("click", ()=> addTorta(nombre));
+    tortaSelectDiv.appendChild(btn);
+});
+
+function addTorta(nombre){
+    tortaCount++;
+    tortaSizeSection.style.display="block";
+    const fila = document.createElement("div");
+    fila.classList.add("torta-size-row","d-flex","align-items-center","flex-wrap");
+    fila.innerHTML=`
+        <span>Torta ${tortaCount}: ${nombre}</span>
+        <input type="number" min="1" value="1" class="cantidad">
+        <select class="form-select tamaño">
+            <option value="">Seleccionar tamaño</option>
+            ${tamañosTortas.map(t => `<option value="${t}">${t}</option>`).join("")}
+        </select>
+        <button type="button" class="btn btn-danger btn-sm">Eliminar</button>
+    `;
+    fila.querySelector(".btn-danger").addEventListener("click", ()=> fila.remove());
+    tortaSizeContainer.appendChild(fila);
+}
+
+// Cookies
+cookies.forEach(nombre => {
+    const fila = document.createElement("div");
+    fila.classList.add("cookie-row","d-flex","align-items-center","flex-wrap");
+    fila.innerHTML=`
+        <span>${nombre}</span>
+        <input type="number" min="0" value="0" class="cantidad">
+        <span></span>
+        <span></span>
+    `;
+    cookiesContainer.appendChild(fila);
+});
+
+// Validación
+document.getElementById("formPedido").addEventListener("submit", function(e){
+    e.preventDefault();
+    const filas = tortaSizeContainer.querySelectorAll(".torta-size-row");
+    for(let fila of filas){
+        const cantidad = parseInt(fila.querySelector(".cantidad").value);
+        const tamaño = fila.querySelector(".tamaño").value;
+        if(cantidad>0 && tamaño===""){
+            alert("Por favor seleccioná un tamaño para todas las tortas con cantidad mayor a 0.");
+            return;
+        }
+    }
+    window.location.href="pedido-confirmado.html";
+});
+</script>
+
+</body>
+</html>
